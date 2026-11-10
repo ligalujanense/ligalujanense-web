@@ -19,10 +19,21 @@ const cargado = (p: PartidoCruce) => p.goles_a !== null && p.goles_b !== null;
  * muestra la primera jornada que todavía tiene partidos por jugarse; si la
  * anterior terminó hace poco (hasta 3 días), sus resultados siguen a la vista.
  * Lo que ya pasó sin resultado cargado no se muestra.
+ *
+ * Los partidos de VUELTA no aparecen hasta que su ida tiene el resultado cargado: mientras
+ * se juega la ida, la cinta muestra solo la ida. Tampoco se muestran los partidos cuyos
+ * equipos todavía no están definidos ("Ganador B vs Ganador A").
  */
 export function tickerFaseFinal(cruces: CruceResuelto[], hoy: string): TickerPartido[] {
+  const idaJugada = (c: CruceResuelto) =>
+    c.partidos.some((x) => x.tipo === "ida" && cargado(x));
   const items: Item[] = cruces
-    .flatMap((c) => c.partidos.filter((p) => p.fecha).map((p) => ({ dia: p.fecha as string, p, c })))
+    .filter((c) => c.a && c.b)
+    .flatMap((c) =>
+      c.partidos
+        .filter((p) => p.fecha && (p.tipo !== "vuelta" || idaJugada(c)))
+        .map((p) => ({ dia: p.fecha as string, p, c }))
+    )
     .sort((x, y) => x.dia.localeCompare(y.dia) || (x.p.hora ?? "").localeCompare(y.p.hora ?? ""));
   if (items.length === 0) return [];
 
