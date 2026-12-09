@@ -23,11 +23,17 @@ const cargado = (p: PartidoCruce) => p.goles_a !== null && p.goles_b !== null;
  * Los partidos de VUELTA no aparecen hasta que su ida tiene el resultado cargado: mientras
  * se juega la ida, la cinta muestra solo la ida. Tampoco se muestran los partidos cuyos
  * equipos todavía no están definidos ("Ganador B vs Ganador A").
+ *
+ * Cuando la final ya tiene sus equipos y al menos un día cargado, la cinta muestra SOLO
+ * los partidos de la final (el resto de las rondas deja de verse).
  */
 export function tickerFaseFinal(cruces: CruceResuelto[], hoy: string): TickerPartido[] {
   const idaJugada = (c: CruceResuelto) =>
     c.partidos.some((x) => x.tipo === "ida" && cargado(x));
-  const items: Item[] = cruces
+  const hayFinal = cruces.some(
+    (c) => c.ronda === "final" && c.a && c.b && c.partidos.some((p) => p.fecha)
+  );
+  const items: Item[] = (hayFinal ? cruces.filter((c) => c.ronda === "final") : cruces)
     .filter((c) => c.a && c.b)
     .flatMap((c) =>
       c.partidos
