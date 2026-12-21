@@ -296,6 +296,39 @@ export async function GET(
               <img src={LIGA_LOGO} width={168} height={185} style={{ objectFit: "contain" }} alt="" />
             </div>
 
+            {/* Campeón: franja dorada con su escudo y nombre */}
+            {campeon && (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 48,
+                  right: 48,
+                  top: 250,
+                  height: 72,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: DORADO,
+                  borderRadius: 36,
+                }}
+              >
+                <div style={{ display: "flex", marginRight: 20 }}>
+                  <Escudo club={campeon} size={54} />
+                </div>
+                <span
+                  style={{
+                    fontSize: 38,
+                    fontWeight: 800,
+                    letterSpacing: 5,
+                    color: "#ffffff",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Campeón · {campeon.nombre}
+                </span>
+              </div>
+            )}
+
             {/* Escudos y puntos vacíos */}
             {nodos.map((n) => {
               const [x, y] = pol(n.r, n.ang);
@@ -336,17 +369,30 @@ export async function GET(
             <div
               style={{
                 position: "absolute",
-                left: CX - 80,
-                top: CY - 80,
-                width: 160,
-                height: 160,
+                left: CX - 88,
+                top: CY - 88,
+                width: 176,
+                height: 176,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
               {campeon ? (
-                <Escudo club={campeon} size={160} />
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: 176,
+                    height: 176,
+                    borderRadius: 176,
+                    border: `7px solid ${DORADO}`,
+                    background: "#ffffff",
+                  }}
+                >
+                  <Escudo club={campeon} size={112} />
+                </div>
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={LIGA_LOGO} width={120} height={132} style={{ objectFit: "contain" }} alt="" />
