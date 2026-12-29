@@ -20,7 +20,7 @@ const CACHE = "public, max-age=0, s-maxage=30, must-revalidate";
 
 // Subir este número cada vez que cambie el diseño del collage: cambia el nombre
 // de los archivos guardados y todas las noticias se regeneran solas.
-const VERSION_DISENO = "v2";
+const VERSION_DISENO = "v3";
 
 // Hash corto y estable del contenido: si cambia el título, la foto o el diseño,
 // cambia el nombre del archivo guardado y se vuelve a generar en la próxima compartida.
@@ -59,7 +59,9 @@ function ubicarFoto(
   fy: number
 ): React.CSSProperties {
   if (!medidas || (fx === 50 && fy === 50)) {
-    return { position: "absolute", inset: 0, objectFit: "cover" };
+    // Medidas explícitas: Satori no entiende `inset`, y sin ancho/alto la foto salía a su
+    // tamaño natural (si era más chica que 1080x1920 quedaba un hueco vacío).
+    return { position: "absolute", left: 0, top: 0, width: ANCHO, height: ALTO, objectFit: "cover" };
   }
   const escala = Math.max(ANCHO / medidas.w, ALTO / medidas.h);
   const dw = Math.round(medidas.w * escala);
