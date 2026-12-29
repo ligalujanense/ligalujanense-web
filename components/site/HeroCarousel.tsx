@@ -49,20 +49,22 @@ export function HeroCarousel({ noticias }: { noticias: Noticia[] }) {
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-dorado-oscuro via-dorado to-celeste-oscuro" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          {/* Oscurece abajo y a la izquierda (donde va el texto) para que se lea aunque la imagen traiga letras. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
         </div>
       ))}
 
       <div className="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-end pb-16 sm:pb-20">
         <div className="max-w-2xl flex flex-col gap-3">
-          <span className="text-dorado-claro text-xs font-bold uppercase tracking-[0.18em]">
+          <span className="text-dorado-claro text-xs font-bold uppercase tracking-[0.18em] [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]">
             Liga Lujanense — Temporada 2026
           </span>
-          <h1 className="text-white font-extrabold uppercase text-2xl sm:text-4xl leading-tight text-wrap-balance">
+          <h1 className="text-white font-extrabold uppercase text-2xl sm:text-4xl leading-tight text-wrap-balance [text-shadow:0_2px_4px_rgba(0,0,0,0.85),0_4px_22px_rgba(0,0,0,0.8)]">
             {actual?.titulo ?? "Liga Lujanense de Fútbol"}
           </h1>
           {actual?.resumen && (
-            <p className="text-white/85 max-w-lg text-sm sm:text-base">{actual.resumen}</p>
+            <p className="text-white max-w-lg text-sm sm:text-base [text-shadow:0_1px_4px_rgba(0,0,0,0.9),0_2px_14px_rgba(0,0,0,0.75)]">{actual.resumen}</p>
           )}
           <Link
             href={actual ? `/noticias/${actual.slug}` : "/noticias"}
